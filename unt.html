@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TALHA BOT - NEXT GEN SYSTEM</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Multicolors Definitions */
+            --clr-neon-1: #00ffcc; /* Cyan */
+            --clr-neon-2: #ff0055; /* Magenta */
+            --clr-neon-3: #ffcc00; /* Gold */
+            --clr-neon-4: #0033ff; /* Blue */
+            
+            --bg-color: #050507;
+            --card-bg: rgba(10, 10, 15, 0.85);
+            
+            --text-main: #ffffff;
+            --text-muted: #8a8a93;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'SF Mono', 'Roboto Mono', 'Lucida Console', Monaco, monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(0, 255, 204, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 90%, rgba(255, 0, 85, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(10, 10, 15, 1) 0%, rgba(5, 5, 7, 1) 100%);
+        }
+
+        /* --- Global Neon Cycle Animations --- */
+        @keyframes neon-border-cycle {
+            0%, 100% { border-color: var(--clr-neon-1); box-shadow: 0 0 15px rgba(0, 255, 204, 0.3); }
+            25% { border-color: var(--clr-neon-2); box-shadow: 0 0 15px rgba(255, 0, 85, 0.3); }
+            50% { border-color: var(--clr-neon-3); box-shadow: 0 0 15px rgba(255, 204, 0, 0.3); }
+            75% { border-color: var(--clr-neon-4); box-shadow: 0 0 15px rgba(0, 51, 255, 0.3); }
+        }
+
+        @keyframes neon-text-cycle {
+            0%, 100% { color: #fff; text-shadow: 0 0 10px var(--clr-neon-1), 0 0 20px var(--clr-neon-1); }
+            25% { color: #fff; text-shadow: 0 0 10px var(--clr-neon-2), 0 0 20px var(--clr-neon-2); }
+            50% { color: #fff; text-shadow: 0 0 10px var(--clr-neon-3), 0 0 20px var(--clr-neon-3); }
+            75% { color: #fff; text-shadow: 0 0 10px var(--clr-neon-4), 0 0 20px var(--clr-neon-4); }
+        }
+
+        /* VIP Special Alert Neon Keyframe */
+        @keyframes vip-neon-glow {
+            0%, 100% { border-color: var(--clr-neon-2); box-shadow: inset 0 0 15px rgba(255, 0, 85, 0.2), 0 0 20px rgba(255, 0, 85, 0.4); }
+            50% { border-color: var(--clr-neon-3); box-shadow: inset 0 0 15px rgba(255, 204, 0, 0.2), 0 0 25px rgba(255, 204, 0, 0.6); }
+        }
+
+        /* Rapid Blink Animation */
+        @keyframes rapid-blink {
+            0%, 100% { opacity: 1; filter: saturate(100%) brightness(100%); }
+            50% { opacity: 0.8; filter: saturate(150%) brightness(130%); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 30px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* --- Profile Section --- */
+        .profile-card {
+            background: var(--card-bg);
+            border: 2px solid;
+            animation: neon-border-cycle 10s linear infinite; 
+            padding: 40px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-card::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: scanline 4s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { top: -100%; }
+            100% { top: 100%; }
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 204, 0.1);
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            object-fit: cover;
+            background-color: #141419;
+            box-shadow: 
+                0 0 10px #fff,
+                0 0 20px var(--clr-neon-1),
+                0 0 30px var(--clr-neon-2),
+                0 0 40px var(--clr-neon-3);
+            transition: all 0.3s ease;
+            filter: contrast(110%);
+        }
+
+        .profile-card:hover .avatar {
+            box-shadow: 
+                0 0 15px #fff,
+                0 0 30px var(--clr-neon-1),
+                0 0 45px var(--clr-neon-2),
+                0 0 60px var(--clr-neon-3);
+            animation: rapid-blink 0.2s linear infinite;
+        }
+
+        .status-dot {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            width: 20px;
+            height: 20px;
+            background-color: #00ff66;
+            border-radius: 50%;
+            border: 3px solid var(--card-bg);
+            box-shadow: 0 0 15px #00ff66;
+            animation: status-pulse 1.5s infinite;
+        }
+
+        @keyframes status-pulse {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.8); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(0, 255, 102, 0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(0, 255, 102, 0); }
+        }
+
+        .name {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            animation: neon-text-cycle 10s linear infinite;
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        /* --- Links Section --- */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .sys-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            background: rgba(20, 20, 25, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sys-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .sys-btn:hover::before {
+            left: 100%;
+        }
+
+        .sys-btn i.main-icon {
+            font-size: 1.5rem;
+            width: 35px;
+            text-align: left;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .sys-btn .arrow {
+            font-size: 1rem;
+            opacity: 0.5;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .btn-wa-channel { border-color: rgba(0, 255, 204, 0.2); }
+        .btn-wa-channel i.main-icon { color: var(--clr-neon-1); }
+        .btn-wa-channel:hover {
+            border-color: var(--clr-neon-1);
+            background: rgba(0, 255, 204, 0.08);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.5), 0 0 30px rgba(0, 255, 204, 0.3);
+            animation: rapid-blink 0.25s linear infinite; 
+        }
+
+        .btn-owner { border-color: rgba(255, 255, 255, 0.1); }
+        .btn-owner i.main-icon { color: #fff; text-shadow: 0 0 5px #fff; }
+        .btn-owner:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.6), 0 0 30px var(--clr-neon-1), 0 0 40px var(--clr-neon-2);
+            animation: rapid-blink 0.2s linear infinite; 
+        }
+
+        .btn-bot { border-color: rgba(255, 0, 85, 0.2); }
+        .btn-bot i.main-icon { color: var(--clr-neon-2); }
+        .btn-bot:hover {
+            border-color: var(--clr-neon-2);
+            background: rgba(255, 0, 85, 0.08);
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.6), 0 0 30px var(--clr-neon-2), 0 0 45px var(--clr-neon-4);
+            animation: rapid-blink 0.3s linear infinite; 
+        }
+
+        .sys-btn:hover { transform: scale(1.03); color: #fff; }
+        .sys-btn:hover i.main-icon { transform: scale(1.2) rotate(-5deg); }
+        .sys-btn:hover .arrow { transform: translateX(8px); opacity: 1; color: #fff; }
+
+        /* --- New VIP Neon Section --- */
+        .vip-neon-panel {
+            background: rgba(255, 0, 85, 0.03);
+            border: 2px solid;
+            animation: vip-neon-glow 3s linear infinite;
+            border-radius: 16px;
+            padding: 20px 15px;
+            margin-top: 10px;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .vip-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ff0055;
+            text-shadow: 0 0 10px rgba(255, 0, 85, 0.6);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .vip-contact {
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #ffcc00;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            text-transform: uppercase;
+            animation: rapid-blink 0.4s ease-in-out infinite alternate;
+        }
+
+        /* --- Footer Section --- */
+        .footer {
+            margin-top: 35px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .footer p {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: var(--clr-neon-2);
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 10px var(--clr-neon-2);
+            animation: rapid-blink 0.5s linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Profile System -->
+        <div class="profile-card">
+            <div class="avatar-container">
+                <img src="md.jpg" alt="TALHA BOT" class="avatar">
+                <div class="status-dot"></div>
+            </div>
+            <h1 class="name">TALHA MD+BUG BOT</h1>
+            <p class="tagline">POWERED BY TALHA SYSTEMS</p>
+        </div>
+
+        <!-- Links System -->
+        <div class="links-container">
+            
+            <!-- WhatsApp Channel -->
+            <a href="https://whatsapp.com/channel/0029VbChwtI1t90e6rO7lA3H" target="_blank" class="sys-btn btn-wa-channel">
+                <span><i class="fab fa-whatsapp main-icon"></i> WhatsApp Channel</span>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <!-- Contact Owner -->
+            <a href="https://wa.me/923290611098" target="_blank" class="sys-btn btn-owner">
+                <span><i class="fas fa-user-shield"></i> Contact Owner</span>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <!-- Talha MD Bot Link -->
+            <a href="https://t.me/talhamd_bot" target="_blank" class="sys-btn btn-bot">
+                <span><i class="fas fa-robot"></i> Talha MD Bot</span>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+        </div>
+
+        <!-- New VIP Premium Neon Section -->
+        <div class="vip-neon-panel">
+            <div class="vip-title"><i class="fas fa-crown"></i> VIP BUG BOT PREMIUM ONLY</div>
+            <div class="vip-contact">CONTACT ADMIN</div>
+        </div>
+
+        <!-- Footer System -->
+        <div class="footer">
+            <p>© 2026 TALHA BOT. ALL RIGHTS RESERVED.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
